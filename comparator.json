@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ResonanceSets.existsUnique_jost",
+    "ResonanceSets.jostFunction_spec",
+    "ResonanceSets.jostB_spec",
+    "ResonanceSets.resonanceSet_iff",
+    "ResonanceSets.uncountable_potentials",
+    "ResonanceSets.finite_resonanceSet",
+    "ResonanceSets.eq_zero_of_finite_resonances",
+    "ResonanceSets.not_summable_inv_of_finite_order",
+    "ResonanceSets.exists_no_zeros",
+    "ResonanceSets.not_backusConjecture",
+    "ResonanceSets.phase_change",
+    "ResonanceSets.jostFunction_not_determine_support",
+    "ResonanceSets.compactSupport_iff",
+    "ResonanceSets.isEigenvalue_iff",
+    "ResonanceSets.resonanceSet_eigen_iff",
+    "ResonanceSets.uncountable_potentials_eigen",
+    "ResonanceSets.exists_odd_resonance",
+    "ResonanceSets.two_eigenvalues",
+    "ResonanceSets.finite_resonanceSet_eigen"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,885 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsfonts}
+\usepackage{amssymb, amsthm}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\numberwithin{equation}{section}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,microtype}
+
+\usepackage{xcolor}
+\definecolor{webgreen}{rgb}{0,.5,0}
+\definecolor{webbrown}{rgb}{.6,0,0}
+\definecolor{RoyalBlue}{cmyk}{1, 0.50, 0, 0}
+\usepackage[colorlinks=true, breaklinks=true, urlcolor=webbrown, linkcolor=RoyalBlue, citecolor=webgreen]{hyperref}
+
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\phi}{\varphi}
+
+\def\geq{\geqslant}
+\def\ge{\geqslant}
+\def\leq{\leqslant}
+\def\le{\leqslant}
+
+\def\ol{\overline}
+\def\wh{\widehat}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cm}{\mathbb{C}}
+\newcommand{\Cp}{\Cm_+}
+\newcommand{\Cmi}{\Cm_-}
+
+\renewcommand{\proofname}{Proof}
+\renewcommand{\Im}{\mathop{\mathrm{Im}}\nolimits}
+\renewcommand{\Re}{\mathop{\mathrm{Re}}\nolimits}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Ein}{Ein}
+\DeclareMathOperator{\BW}{BW}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{proposition}[thm]{Proposition}
+\newtheorem{corol}[thm]{Corollary}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Bl}{\mathcal B}
+\newcommand{\dd}{\,d}
+\newcommand{\clp}{\overline{\Cp}}
+\title[Resonance sets on the line]{Resonance sets of superexponentially decreasing potentials on the line}
+\author{Pavel Gubkin}
+
+\address{Pavel Gubkin. Mathematical Institute, University of Bonn, Endenicher Allee 60, 53115 Bonn, Germany}
+\email{gubkin@math.uni-bonn.de, gubkin.pv@yandex.ru}
+
+\subjclass[2020]{Primary 34L25, 34L40. Secondary 30D15, 47A40}
+\keywords{Schr\"odinger operator, inverse scattering, resonances, Jost function}
+\hypersetup{pdftitle={Resonance sets of superexponentially decreasing potentials on the line}}
+\begin{document}
+\begin{abstract}
+We characterize the resonance sets of Schr\"odinger operators on the line with real superexponentially decreasing potentials. We prove that, in the absence of eigenvalues, a multiset in the lower half-plane is admissible if and only if it is symmetric about the imaginary axis and finite in every horizontal strip. As a consequence, we disprove Backus' conjecture~\cite{Backus} on the failure of the Blaschke condition for the resonance sets of noncompactly supported potentials.
+
+We also find the sharp scale of decay for potentials with finitely many resonances and show that the Jost function does not determine whether the potential has compact support.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+
+\subsection{Resonance sets}
+Consider the Schr\"odinger operator $\mathcal H_V=-\frac{d^2}{dx^2}+V$ on the real line and the corresponding differential equation
+\begin{equation}\label{schr}
+-f''+Vf=k^2f,\qquad x\in\R.
+\end{equation}
+We assume that the potential $V\in L^2(\R)$ is real and that for some $x_0>0$ and every $N>0$ we have
+\begin{equation}\label{super}
+ |V(x)|\le C_Ne^{-N|x|},\qquad |x|\ge x_0.
+\end{equation}
+Such potentials are called \emph{superexponentially decreasing}, see \cite{Backus,Froese}. Equalities and estimates for measurable potentials are understood almost everywhere.
+
+Let $\Cp=\{k:\Im k>0\}$ and $\Cmi=\{k:\Im k<0\}$. For $k\in\clp$ the solutions of \eqref{schr} that satisfy
+\[
+ f_\pm(x,k)=e^{\pm ikx}(1+o(1)),\qquad x\to\pm\infty,
+\]
+are called the Jost solutions of $\mathcal H_V$. For each $x\in\R$ they extend to entire functions of $k$, and the entire function
+\[
+ w(k)=W(f_-(\cdot,k),f_+(\cdot,k)),\qquad W(u,v)=uv'-u'v,
+\]
+is the corresponding Jost function. We write $w=w_V$ when the potential needs to be indicated. Except in Section~\ref{app}, where we treat the general case, we assume throughout the text that $\mathcal H_V$ has no eigenvalues, or equivalently that $w$ has no zeros in the half-plane $\Cp$. The zeros of $w$ in the lower half-plane $\Cmi$ are called resonances; we denote the multiset of resonances, counted with multiplicity, by $\Res(V)$. The function $w$ has no zeros on the real line except possibly at the origin. We say that $V$ has a zero-energy resonance if $w(0)=0$. Such a potential is called exceptional. Otherwise it is called generic.
+
+The main result of the present paper is a characterization of the resonance sets of superexponentially decreasing potentials. Here and below we count points with their multiplicities.
+
+\begin{thm}\label{main}
+A multiset $S\subset\Cmi$ is the resonance set of a real superexponentially decreasing potential without eigenvalues if and only if $S$ is symmetric, $S=-\ol S$, and for every $N > 0$ the horizontal strip
+\[
+ \{\lambda\in\Cmi:\Im\lambda\ge -N\}
+\]
+contains only a finite number of points of $S$.
+For each such $S$ there are uncountably many nonzero continuous potentials of each of the two types, exceptional and generic.
+\end{thm}
+
+In particular we can prescribe any finite number of resonances on the negative imaginary axis, with arbitrary multiplicities, and require that there be no other resonances. The empty set is allowed even if we exclude the zero potential. For infinite $S=\{\lambda_n\}_{n\ge1}$ the second condition in Theorem~\ref{main} means precisely that $\Im\lambda_n\to-\infty$. For instance, one can take $\lambda_n=-ih_n$ for any positive sequence $h_n\to\infty$.
+
+We remark that the necessity of both conditions of Theorem~\ref{main} is well known. The symmetry follows from the reality of $V$. The finiteness of the number of resonances in horizontal strips follows, for instance, from the results of Hitrik, who obtained upper bounds on the number of resonances of superexponentially decreasing potentials in discs and horizontal strips in terms of exponential moments of the potential \cite[Theorems~2.6 and~3.11]{Hitrik}. For completeness we prove the necessity in Section~\ref{direct}.
+
+Korotyaev~\cite{Kor} proved that a real compactly supported potential on the line is uniquely determined, up to translation, by its resonances, bound states and an additional sequence of signs. He also characterized the admissible scattering data. On the half-line, Belov and Gubkin proved that any set satisfying the Blaschke condition and lying in the sector $\{k\in\Cmi:-\Im k\ge C|\Re k|\}$ for some $C>0$ is contained in the resonance set of a compactly supported potential \cite[Theorem~1.1]{BelovGubkin}. The restriction to the sector is removed in the follow-up work \cite{BelovGubkinLean}. The full resonance sets are characterized there as well. In the companion paper \cite{} we describe the resonance sets of operators on the line with compactly supported potentials and with superexponentially decreasing potentials that, for some $\delta>0$, satisfy
+\begin{equation}\label{eq: accomp}
+ \int_\R|V(x)|^2 e^{|x|^{1+\delta}}\, dx < \infty.
+\end{equation}
+
+For Dirac operators on the half-line the counterpart of Theorem~\ref{main} was obtained in the author's PhD thesis, see \cite[Theorem~5.2]{Thesis}.
+
+Theorem~\ref{main} implies the existence of nonzero potentials with a finite resonance set. The following theorem states that such potentials cannot decay very rapidly. In particular, their support is not compact.
+
+\begin{thm}\label{finite}
+Let $S\subset\Cmi$ be a finite multiset symmetric about the imaginary axis. For every $a>0$ there is a nonzero real continuous potential $V$ without eigenvalues such that $\Res(V)=S$, $V(x)=0$ for $x<0$ and
+\begin{equation}\label{rate}
+ |V(x)|\le C_a e^{-a|x|\log(2+|x|)},\qquad x\in\R.
+\end{equation}
+One may prescribe either $w(0)=0$ or $w(0)\ne0$. Conversely, if $V$ has no eigenvalues, $\Res(V)$ is finite and the estimate \eqref{rate} holds at infinity for every $a>0$, then $V=0$ almost everywhere.
+\end{thm}
+
+We shall also see that the Jost function of any nonzero potential with finitely many resonances has infinite order.
+
+\subsection{The Blaschke condition and compact support}
+Backus~\cite[Definition~1.2, Conjecture~1.4]{Backus} conjectured that the Breit--Wigner series
+\begin{equation}\label{BW}
+ \BW(V)=-\sum_{\lambda\in\Res(V)}\frac{\Im\lambda}{|\lambda|^2}
+\end{equation}
+converges if and only if $V$ has compact support. The points of $\Res(V)$ do not accumulate at zero, see Section~\ref{direct}, hence \eqref{BW} converges if and only if
+\begin{equation}\label{Blaschke}
+ \sum_{\lambda\in\Res(V)}\frac{|\Im\lambda|}{1+|\lambda|^2}<\infty,
+\end{equation}
+that is, the resonances satisfy the Blaschke condition in $\Cmi$. The if part of the conjecture is known, see \cite[Theorem~1.1]{Backus}. As an application of Theorem~\ref{main} we disprove the converse implication.
+
+\begin{corol}\label{counterexample}
+There is a real continuous superexponentially decreasing potential $V$ without eigenvalues such that $\Res(V)$ is finite and nonempty. In particular, $\Res(V)$ satisfies the Blaschke condition \eqref{Blaschke}, while the support of $V$ is not compact.
+\end{corol}
+\begin{proof}
+Take a finite nonempty symmetric multiset $S\subset\Cmi$. By Theorem~\ref{main} there is a continuous potential $V$ without eigenvalues such that $\Res(V)=S$. The sum in \eqref{Blaschke} is finite, and $V\ne0$ because $S$ is nonempty. If the support of $V$ were compact, then $V$ would be a nonzero bounded potential of compact support. Such potentials have infinitely many resonances, see, e.g., \cite[Theorem~1.1]{Froese}, a contradiction.
+\end{proof}
+
+There are also counterexamples with infinitely many resonances. Take $S=\{-in^2:n\ge1\}$ in Theorem~\ref{main}. Then $S$ satisfies the Blaschke condition since $\sum_{n\ge1}n^{-2}<\infty$, whereas the counting function of $S$ grows like $\sqrt r$. This rules out compact support, since for a nonzero bounded potential of compact support the counting function of resonances grows linearly \cite[Theorem~1.1]{Froese}. None of these counterexamples satisfies the decay condition \eqref{eq: accomp}. Indeed, in the companion paper \cite{} we prove Backus' conjecture in the class of potentials satisfying \eqref{eq: accomp}. For finite resonance sets this also follows from Theorem~\ref{finite}.
+
+One may ask whether the Blaschke condition implies compact support under the additional assumption that $w$ has exponential type. However, even the knowledge of the Jost function $w$ on the whole plane does not suffice to decide whether $V$ has compact support.
+
+\begin{thm}\label{twist}
+Let $V_0\in C_c^\infty(\R)$ be real and nonzero, and suppose that $\mathcal H_{V_0}$ has no eigenvalues. There exists a real continuous superexponentially decreasing potential $V$ without eigenvalues such that $w_V=w_{V_0}$ and the support of $V$ is not compact.
+\end{thm}
+
+For instance, every nonzero nonnegative $V_0\in C_c^\infty(\R)$ satisfies the assumptions of the theorem. The Jost function $w_{V_0}$ has exponential type, and the resonances of $V_0$ satisfy the Blaschke condition by \cite[Theorem~1.1]{Backus}. Thus the potential $V$ has a Jost function of exponential type and its resonances satisfy the Blaschke condition, while its support is not compact.
+
+The potential $V$ is obtained from $V_0$ by changing the phase of the reflection coefficient, see Proposition~\ref{phaseprop}, where we also find the sharp rate of decay of such potentials. The missing information about the support is contained in the reflection data, see Theorem~\ref{support}.
+
+\subsection{Structure of the paper}
+Section~\ref{direct} establishes the necessary conditions on a resonance set. Sections~\ref{inverse} and~\ref{factor} reduce the realization problem to constructing an even function $E(k)=w(k)w(-k)/(4k^2)$ with prescribed zeros. In Section~\ref{construct} we construct $E$ and complete the proof of Theorem~\ref{main}. Section~\ref{finiteproof} treats the decay of potentials with finitely many resonances. In Section~\ref{last} we prove the results on compact support and changes in the phase of the reflection coefficient. Section~\ref{app} extends the results to potentials with eigenvalues.
+
+\subsection*{AI disclosure}
+A version of the main result of the present paper, Theorem~\ref{main}, was proved in the author's PhD thesis~\cite{Thesis} in the case of the Dirac operator on the half-line. This suggested that Backus' conjecture~\cite{Backus} may be disproved by a construction of a potential without any resonances. This was done by Anthropic's Claude Opus~5.5 in November 2026 after direct prompting. Other results of the present paper were obtained through interactions with OpenAI's and Anthropic's AI models. OpenAI's GPT~6.3 Astra drafted the current version of the manuscript. Anthropic's Claude Opus~5.6 and Claude Fable~5.2 formalized the main results of the paper in Lean~4, see~\cite{}. The details of the proofs were not verified by a human.
+
+\section{The direct problem}\label{direct}
+Write $k=u+iy$, $s=\max(0,-y)$, and put
+\[
+ M(v)=\int_\R |V(t)|e^{v|t|}\dd t,\qquad v\ge0.
+\]
+We have $M(v)<\infty$ by \eqref{super}, since $V\in L^2(\R)$ is integrable on bounded intervals. The function $m(x,k)=e^{ikx}f_-(x,k)$ satisfies
+\begin{equation}\label{volt}
+ m(x,k)=1+\int_{-\infty}^x G_k(x-t)V(t)m(t,k)\dd t,\qquad
+ G_k(h)=\int_0^h e^{2ikv}\dd v.
+\end{equation}
+For $h\ge0$ we have $|G_k(h)|\le h e^{2sh}$ and, for $k\ne0$, $|G_k(h)|\le e^{2sh}/|k|$. On $x\le A$, $|k|\le R$, the first bound gives the integrable majorant $(A-t)e^{2R(A-t)}|V(t)|$, $t\le A$, for the kernel including $V$. The successive approximations converge locally uniformly, by the factorial bound for ordered integrals. Differentiating \eqref{volt} in $x$ replaces $G_k$ by $e^{2ikh}$. This proves entireness of $f_-$ and $f_-'$ in $k$, including at zero. Reflection gives the assertion for $f_+$. In particular, in $\Cmi$ we use the analytic continuations of the Jost solutions.
+
+The Wronskians of $f_\pm(\cdot,k)$ and $f_\pm(\cdot,-k)$ are $\mp2ik$, first for real $k$ by the Jost asymptotics and then for all $k$. Hence for $k\ne0$ the solutions $f_+(\cdot,\pm k)$ are linearly independent. Put
+\begin{equation}\label{WB}
+ B(k)=-\frac{W(f_-(\cdot,k),f_+(\cdot,-k))}{2ik},\qquad D(k)=\frac{w(k)}{2ik},\qquad k\ne0.
+\end{equation}
+We write $B=B_V$ and $D=D_V$ when the potential needs to be indicated. These are the coefficients of $f_-(\cdot,k)$ in this basis:
+\begin{equation}\label{decomp}
+ f_-(x,k)=B(k)f_+(x,k)+D(k)f_+(x,-k),\qquad k\ne0.
+\end{equation}
+Thus $1/D$ and $B/D$ are the transmission and right reflection coefficients, respectively. Taking the Wronskian of \eqref{decomp} with the same identity at $-k$ and using $W(f_-(\cdot,k),f_-(\cdot,-k))=2ik$, we obtain
+\begin{equation}\label{unit}
+ D(k)D(-k)-B(k)B(-k)=1.
+\end{equation}
+By \eqref{WB}, $kB$ and $kD$ are entire and $k(B+D)$ vanishes at zero. The reality of $V$ and \eqref{volt} give $f_\pm(x,-\ol k)=\ol{f_\pm(x,k)}$. Consequently
+\begin{equation}\label{sym}
+ D(-\ol k)=\ol{D(k)},\qquad B(-\ol k)=\ol{B(k)}.
+\end{equation}
+In particular $|D|^2=1+|B|^2$ on $\R\setminus\{0\}$. If $w(0)=0$, then $D$ is regular and $|D(0)|\ge1$, so the zero of $w$ is simple. For $\widetilde V(x)=V(-x)$, reflection in \eqref{WB} gives $B_{\widetilde V}(k)=-B_V(-k)$ and $D_{\widetilde V}=D_V$.
+
+\begin{lemma}\label{bounds}
+For $|k|\ge1$ we have
+\begin{align}
+ |w(k)-2ik|&\le M(0)+|k|^{-1}e^{M(0)}M(2s)^2,\label{boundw}\\
+ 2|kB(k)|&\le e^{M(0)}\int_\R |V(t)|e^{2yt}\dd t,\qquad y\ge0.\label{boundb}
+\end{align}
+Moreover, $kB(k)\to0$ as $k\to\pm\infty$ on $\R$.
+\end{lemma}
+
+Estimate \eqref{boundw} also follows from \cite[(2.38)--(2.39)]{Hitrik} by bounding the double integral there by $M(2s)^2$.
+
+\begin{proof}
+Expanding \eqref{volt} for real $k\ne0$ at $+\infty$ and comparing the coefficients of $e^{\pm ikx}$ in \eqref{decomp} gives
+\begin{equation}\label{int}
+ 2ik(1-D(k))=\int_\R V(t)m(t,k)\dd t,\qquad
+ 2ikB(k)=\int_\R e^{-2ikt}V(t)m(t,k)\dd t.
+\end{equation}
+Indeed, for $y\ge0$ iteration gives $|m-1|\le e^{M(0)/|k|}-1$, uniformly in $x$. This proves the last assertion by the Riemann--Lebesgue lemma.
+
+To continue \eqref{int}, consider the term with $n\ge1$ kernels in the first integral. Its variables are ordered, $t_0<\cdots<t_n$, with $t_n$ the outer variable. The product of the kernels is bounded by
+\[
+ |k|^{-n}\prod_{j=1}^n e^{2s(t_j-t_{j-1})}
+ =|k|^{-n}e^{2s(t_n-t_0)}.
+\]
+Integrating in the $n-1$ intermediate variables first, we bound this term by
+\[
+ \frac{M(2s)^2}{|k|^n}\frac{M(0)^{n-1}}{(n-1)!}.
+\]
+In the second integral the additional factor has modulus $e^{2yt_n}$, so on $|y|\le Y$ one can use $M(4Y)^2$ in place of $M(2s)^2$. This gives local uniform convergence off zero and proves \eqref{int} there. Summing the first estimate and including $n=0$ gives \eqref{boundw}. The uniform bound for $m$ in $\clp$ gives \eqref{boundb}.
+\end{proof}
+
+It follows that $D(k)=1+O_Y(1/|k|)$ in each half-plane $\Im k\ge-Y$ at infinity. Since $w$ is entire, it has only finitely many zeros in each such half-plane. In particular, the zeros of $w$ do not accumulate at the origin. For a quantitative bound on the number of scattering poles in these half-planes, see \cite[Theorem~3.11]{Hitrik}.
+
+The function $w$ has no real zeros other than possibly zero. A zero in $\Cp$ gives a solution square integrable at both ends, and conversely every negative eigenvalue gives such a zero. By self-adjointness these zeros lie on $i(0,\infty)$. Since $M(1)<\infty$, our potentials belong to $L^1_1=L^1(\R,(1+|x|)\dd x)$, and these spectral facts follow from the direct scattering theory for real potentials in $L^1_1$, see \cite[Section~2]{Bo}.
+
+Thus, in the absence of eigenvalues, all the nonzero zeros of $w$ belong to $\Cmi$, that is, they are the resonances of $V$. The multiset $\Res(V)$ is symmetric because $w(-\ol k)=\ol{w(k)}$ by \eqref{sym}, and every strip $\{k\in\Cmi:\Im k\ge-N\}$ contains only finitely many resonances. This proves the necessity of the two conditions in Theorem~\ref{main}.
+
+\section{From scattering data to a potential}\label{inverse}
+
+\subsection{The Marchenko equation}
+We recall the normalization used in \cite[Sections~2, 3]{Bo} in the scalar case. The right and left reflection coefficients are
+\begin{equation}\label{reflection}
+ r_+(k)=B(k)/D(k),\qquad r_-(k)=-B(-k)/D(k).
+\end{equation}
+It is convenient to reflect the space variable in the left equation from the outset. Thus we use the same sign in both Fourier integrals. Put
+\begin{equation}\label{M}
+ M_\pm(t)=\frac1{2\pi}\int_\R r_\pm(k)e^{ikt}\dd k.
+\end{equation}
+The integrals may be taken in $L^2$. For $M=M_+$ and $U=V$, or for $M=M_-$ and $U=\widetilde V$, the right transformation kernel $K$ of $U$ satisfies
+\begin{align}
+ K(x,y)+M(x+y)+\int_x^\infty K(x,t)M(t+y)\dd t&=0,\qquad y>x,\label{March}\\
+ U(x)&=-2\frac{d}{dx}K(x,x)\quad\text{a.e.}\label{diag}
+\end{align}
+For the Marchenko equation \eqref{March} and the reconstruction formula \eqref{diag}, see \cite[Chapter~3, \S5]{Marchenko}. The kernel $K$ is continuous and $K(x,\cdot)\in L^1(x,\infty)$, see \cite[(2.4), (2.5), Theorem~3.1]{Bo}.
+
+\begin{lemma}\label{tail}
+Suppose that $M$ in \eqref{March} is given by \eqref{M} with $|r_\pm|<1$ almost everywhere, $r_\pm\in L^1$. Assume that $M$ is real, twice continuously differentiable and that $M,M',M''$ decay exponentially at $+\infty$. Then $U$ has a continuous representative. With
+\[
+ \delta_j(x)=\sup_{t\ge2x}|M^{(j)}(t)|+\int_{2x}^\infty|M^{(j)}(t)|\dd t,\qquad j=0,1,
+\]
+we have $|U(x)|\le16\delta_1(x)$ whenever $\delta_0(x)\le1/2$.
+\end{lemma}
+\begin{proof}
+Set $m_x(s)=M(2x+s)$, $p_x(s)=K(x,x+s)$, $s\ge0$. On $L^2(0,\infty)$ consider the operator $H_x$ with kernel $m_x(s+v)$. It is self-adjoint and Hilbert--Schmidt, with squared Hilbert--Schmidt norm $\int_0^\infty t|m_x(t)|^2\dd t$. For real $g\in L^1\cap L^2(0,\infty)$ put $\wh g(k)=\int_0^\infty g(s)e^{iks}\dd s$. By \eqref{M} and Plancherel's theorem,
+\[
+ \langle (I+H_x)g,g\rangle\ge
+ \frac1{2\pi}\int_\R(1-|r_\pm(k)|)|\wh g(k)|^2\dd k.
+\]
+Indeed, the integral term from $H_x$ involves $r_\pm(k)e^{2ikx}\wh g(k)^2$ whose modulus is $|r_\pm(k)||\wh g(k)|^2$. The inequality extends by density to real $g\in L^2$. Thus $I+H_x$ has trivial kernel and is invertible. This argument also covers $|r_\pm(0)|=1$.
+
+Equation \eqref{March} gives $p_x=-m_x-H_xp_x$. Since $p_x\in L^1$, the equation first gives boundedness and hence $p_x\in L^2$. The maps $x\mapsto m_x$ and $x\mapsto H_x$ are continuously differentiable in $L^2$ and in Hilbert--Schmidt norm, respectively, by the hypotheses on $M$. Therefore $p_x=-(I+H_x)^{-1}m_x$ is continuously differentiable in $L^2$. Evaluating the equation at zero by continuity gives
+\[
+ K(x,x)=-M(2x)-\langle p_x,m_x\rangle.
+\]
+This proves the assertion about continuity by \eqref{diag}.
+
+By Schur's test $\|H_x\|\le\delta_0(x)$ and $\|\partial_x H_x\|\le2\delta_1(x)$. Also $\|m_x\|_2\le\delta_0(x)$ and $\|\partial_xm_x\|_2\le2\delta_1(x)$. For $\delta_0\le1/2$ it follows that $\|p_x\|_2\le2\delta_0\le1$ and $\|\partial_xp_x\|_2\le 2(2\delta_1+2\delta_1\|p_x\|_2)\le8\delta_1$. Differentiation of the diagonal formula now gives the estimate.
+\end{proof}
+
+\subsection{A sufficient condition on the two coefficients}
+The next lemma will be used both to prescribe the resonances and to change the phase of a reflection coefficient.
+
+\begin{lemma}\label{inv}
+Suppose that $kD,kB$ are entire, \eqref{unit} and \eqref{sym} hold and $\lim_{k\to0}k(B+D)=0$. Assume the following.
+\begin{enumerate}
+\item $D$ has no zeros in $\Cp$ and $D(k)=1+O(1/|k|)$ at infinity in $\clp$.
+\item For every $Y>0$ we have $B(u+iy)=O_Y(|u|^{-4})$ as $|u|\to\infty$, uniformly in $|y|\le Y$.
+\end{enumerate}
+Then $D=D_V$, $B=B_V$ for a unique real continuous superexponentially decreasing potential $V$ without eigenvalues. With the convention of \eqref{M} we have
+\begin{equation}\label{shift}
+ M_\pm(t)=\frac1{2\pi}\int_{\R+iY}r_\pm(k)e^{ikt}\dd k,\qquad Y>0,\quad t\in\R.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define $r_\pm$ by \eqref{reflection}. On $\R\setminus\{0\}$ we have
+\begin{equation}\label{real}
+ r_\pm(-k)=\ol{r_\pm(k)},\quad
+ 1-|r_\pm(k)|^2=|D(k)|^{-2},\quad
+ r_-(k)=-\frac{\ol{D(k)}\,\ol{r_+(k)}}{\ol{D(-k)}} .
+\end{equation}
+Possible singularities of $r_\pm$ at zero are removable by boundedness on the real axis. Also $1/D$ is bounded near zero since $D$ is meromorphic there and $|D|\ge1$ on the punctured real axis.
+
+Since $D$ has no zeros in $\Cp$, we may move the contour in \eqref{M} to $\R+iY$ for every $Y>0$. The vertical integrals tend to zero by (1) and (2), even after two differentiations in $t$. This proves \eqref{shift} and yields
+\begin{equation}\label{decay}
+ |M_\pm^{(l)}(t)|\le C_Y e^{-Yt},\qquad 0\le l\le2,\quad t\ge0,\quad Y>0 .
+\end{equation}
+
+We apply \cite[Theorem~5.3]{Bo} with matrix size one, $\rho=k$, $S_\pm=r_\pm$. For clarity we check its two conditions. For Condition~$\mathrm A_+$, $r_+$ is continuous, $o(1/k)$ at infinity and satisfies \eqref{real} with $|r_+|<1$ off zero. Both $M_\pm$ are real, belong to $L^2$ by Plancherel, and have bounded continuous first derivatives. By \eqref{M} and \eqref{decay},
+\[
+ \int_h^\infty \big(|M_\pm(t)|+(1+|t|)|M_\pm'(t)|\big)\dd t<\infty,\qquad h\in\R.
+\]
+This verifies $\mathrm A_+$ and the last part of Condition~B, since the left transform in \cite{Bo} is $M_-(-t)$. The other requirements in B follow from (1), \eqref{real} and $k(1+r_+)D\to0$.
+
+We obtain a real potential $V\in L^1_1$ without eigenvalues and with right reflection coefficient $r_+$. To identify its transmission coefficient, recall from \cite[Section~2, in particular Lemma~2.11]{Bo} that $D_V$ has no zeros in $\Cp$ and tends to one at infinity in $\clp$, that $|D_V|=|D|$ on $\R\setminus\{0\}$ by \eqref{real} and unitarity, that $kD_V$ is continuous on $\clp$ and that $1/D_V$ is bounded near zero. The quotient $\Omega=D_V/D$ is analytic and zero-free in $\Cp$. It extends across $\R\setminus\{0\}$ by $\Omega(k)=1/\ol{\Omega(\ol k)}$ in $\Cmi$. Both $\Omega$ and $1/\Omega$ are $O(1/|k|)$ near zero. The isolated singularity is at worst a pole. Since $|\Omega|=1$ on $\R\setminus\{0\}$, it is removable. Since $\Omega\to1$ at infinity, $\Omega=1$.
+
+By \cite[(2.36)]{Bo} the left reflection coefficient is $r_-$. Apply Lemma~\ref{tail} and \eqref{decay} at the two ends. This gives a continuous representative satisfying \eqref{super}. In particular $V\in L^2(\R)$. Now $kD_V$ and $kB_V$ are entire, so the identities $D_V=D$ in $\Cp$ and $B_V=r_+D=B$ on $\R\setminus\{0\}$ extend off zero. Uniqueness follows from \eqref{March}, \eqref{diag} and the invertibility proved in Lemma~\ref{tail}.
+\end{proof}
+
+\section{Factorization of the scattering data}\label{factor}
+
+We shall use two functions $p$, both analytic and zero-free in $\clp$ and positive on $i[0,\infty)$. They are
+\begin{equation}\label{weights}
+ p(k)=e^{-k^2/2}\quad\text{or}\quad p(k)=(1-ik)^{-4}.
+\end{equation}
+Put $W_p(k)=p(k)p(-k)$, so that $W_p(k)=e^{-k^2}$ or $(1+k^2)^{-4}$. The second choice will allow us to obtain a potential vanishing on a half-line.
+
+\begin{proposition}\label{realize}
+Let $\ell\in\{0,1\}$ and suppose $E$ is even, real on $\R\setminus\{0\}$ and analytic on $\Cm\setminus\{0\}$. Assume that
+\begin{enumerate}
+\item $E>1$ on $\R\setminus\{0\}$. If $\ell=0$, $E$ is regular at zero with $E(0)>1$. If $\ell=1$, $E$ has a double pole at zero.
+\item For some $c>0$ and one of the functions in \eqref{weights},
+\begin{equation}\label{asym}
+ \Psi(k):=\frac{E(k)-1}{cW_p(k)}=1+O_Y(|u|^{-4}),
+ \qquad |u|\to\infty,\quad k=u+iy,\quad |y|\le Y,
+\end{equation}
+for every $Y>0$.
+\end{enumerate}
+Then $E(k)=D_V(k)D_V(-k)$ for a real continuous superexponentially decreasing potential $V$ without eigenvalues. Its resonance set consists of the zeros of $E$ in $\Cmi$ with their multiplicities. We have $w_V(0)=0$ precisely when $\ell=0$.
+\end{proposition}
+
+\subsection{Cauchy integrals}
+To handle the possible pole at zero, put
+\[
+ \mu(k)=\frac{k+i}{k}\exp\left(-\frac{i}{2(k+i)}\right),\qquad
+ q(k)=\mu(k)\mu(-k)=\frac{1+k^2}{k^2}\exp\left(-\frac1{1+k^2}\right).
+\]
+Here $\mu(-\ol k)=\ol{\mu(k)}$, $\mu(iy)>0$ for $y>0$, and $|\mu|\ge e^{-1/2}$ in $\clp\setminus\{0\}$. The exponential in $\mu$ ensures that $q(k)=1+O(|k|^{-4})$ at infinity. We use $q$ only near the real line. The functions $E/q^\ell$ and $\Psi/q^\ell$ are regular and positive on $\R$, including at zero, since for $\ell=1$ the leading coefficient of $E$ at zero is positive. Both tend uniformly to one at the ends of $|\Im k|\le1/2$. Taking a sufficiently small $\delta>0$ we can therefore define
+\[
+ L=\Log(E/q^\ell),\qquad U=\Log(\Psi/q^\ell)
+\]
+by the principal logarithm in $|\Im k|\le\delta$. We take $\delta<1/2$. Both functions are even, real on $\R$ and $O((1+|k|)^{-4})$ in the strip.
+
+For $g=L,U$ write
+\[
+ \mathcal C g(k)=\frac{1}{2\pi i}\int_\R\frac{g(t)}{t-k}\dd t,\qquad k\notin\R,
+ \qquad h=\mathcal C L,\quad \chi=\mathcal C U.
+\]
+If $G=\mathcal C g$, then
+\begin{equation}\label{cauchy}
+ G(-k)=-G(k),\qquad G(-\ol k)=\ol{G(k)},\qquad
+ |\Re G(k)|\le\tfrac12\|g\|_{L^\infty(\R)} .
+\end{equation}
+The last estimate follows from the Poisson formula for the real part of the integral. The continuation $G_+$ from above agrees with $G+g$ just below $\R$. Indeed, moving the contour to $\R-i\delta$ proves this by the residue theorem. It also gives $G_+(k)=O(1/|k|)$ at infinity for $\Im k\ge-\delta/2$, by writing $k/(t-k)=t/(t-k)-1$. In particular the limits $G(0\pm i0)$ from the two sides are $\pm g(0)/2$ by oddness and the jump formula.
+
+\subsection{The factors of \texorpdfstring{$E$ and $E-1$}{E and E-1}}
+In $\Cp$ define
+\begin{equation}\label{upper}
+ D(k)=\mu(k)^\ell e^{h(k)},\qquad
+ B(k)=\frac{E(k)-1}{\sqrt c\,p(k)\mu(k)^\ell}\,e^{-\chi(k)}.
+\end{equation}
+In $\Cmi$ set
+\begin{equation}\label{lower}
+ D(k)=\frac{E(k)}{\mu(-k)^\ell}e^{h(k)},\qquad
+ B(k)=\sqrt c\,p(-k)\mu(-k)^\ell e^{-\chi(k)} .
+\end{equation}
+The jump formulas $e^{h_+-h}=E/q^\ell$ and $e^{\chi_+-\chi}=\Psi/q^\ell$ show that the definitions agree by analytic continuation. In particular no regularity of $q$ at $\pm i$ is needed. Both $D$ and $B$ are analytic off zero. At zero they are regular if $\ell=0$ and have simple poles if $\ell=1$. By \eqref{cauchy},
+\[
+ D(k)D(-k)=E(k),\qquad B(k)B(-k)=E(k)-1,
+\]
+and both functions have the symmetry \eqref{sym}. By \eqref{upper}, $D$ has no zeros in $\Cp$. By \eqref{lower}, its zeros in $\Cmi$ coincide with those of $E$, including multiplicities. Moreover, $D=1+O(1/|k|)$ at infinity in $\clp$, and $B=O_Y(|u|^{-4})$ at both ends of each strip. For the latter assertion in $\Cp$ use $(E-1)/p=c\,p(-k)\Psi$ for large $|u|$.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{realize}]
+It remains to check $k(B+D)\to0$ when $\ell=1$. Formulas \eqref{upper}, \eqref{lower} and the boundary values of $h,\chi$ give
+\[
+ \lim_{k\to0}\frac{B(k)}{D(k)}
+ =-\sqrt c\,p(0)\exp\left(\frac{U(0)-L(0)}2\right)=-1.
+\]
+Indeed, $\mu(-k)/\mu(k)\to-1$ and $\exp(U(0)-L(0))=\lim_{k\to0}\Psi(k)/E(k)=1/(c p(0)^2)$. In this case $|r_\pm(0)|=1$ although $|r_\pm(k)|<1$ for every real $k\ne0$. Lemma~\ref{inv} applies and proves the proposition.
+\end{proof}
+
+\section{Construction of the resonance set}\label{construct}
+
+\subsection{An elementary factor}
+As in \cite[Lemmas~5.8, 5.9]{Thesis} we use a product of entire functions with prescribed zeros. In our case each factor has two zeros and approaches one at a Gaussian rate on horizontal lines. Let $\gamma$ denote Euler's constant and put
+\[
+ \Ein(z)=\int_0^z\frac{1-e^{-t}}t\dd t,\qquad
+ \Phi(z)=z\exp(\gamma-\Ein(z)).
+\]
+The only zero of $\Phi$ is a simple zero at zero. For $\Re z>0$ we have, see \cite[(6.2.1)--(6.2.4)]{DLMF},
+\[
+ \Phi(z)=\exp(-E_1(z)),\qquad E_1(z)=\int_1^\infty e^{-zt}\,\frac{dt}{t}.
+\]
+In particular $|E_1(z)|\le e^{-\Re z}/\Re z$, whence
+\begin{equation}\label{Phi}
+ |\Phi(z)-1|\le e^{1-\Re z},\qquad \Re z\ge1 .
+\end{equation}
+
+\begin{lemma}\label{product}
+Let $\Lambda\subset\Cmi$ satisfy the two conditions of Theorem~\ref{main}. There is an even entire function $P$, positive on $\R$, whose zeros are precisely $\Lambda\sqcup(-\Lambda)$ and such that
+\begin{equation}\label{gaussian}
+ P(u+iy)=1+O_Y(e^{-2u^2}),\qquad |y|\le Y,
+\end{equation}
+for every $Y>0$.
+\end{lemma}
+\begin{proof}
+For $\lambda=\alpha-i\beta\in\Lambda$, $\beta>0$, set $z_\lambda(k)=-i\ol\lambda(k^2-\lambda^2)$. The choice of the multiplier is explained by the identity
+\[
+ \Re z_\lambda(u+iy)=\beta\left(u+\frac{\alpha y}{\beta}\right)^2+
+ \frac{|\lambda|^2}{\beta}(\beta^2-y^2).
+\]
+Using $(u+v)^2\ge u^2/2-v^2$ we obtain
+\[
+ \Re z_\lambda\ge\frac{\beta u^2}2+\beta|\lambda|^2-\frac{2|\lambda|^2y^2}{\beta}
+ \ge\frac\beta2(u^2+|\lambda|^2)\qquad (|y|\le\beta/2),
+\]
+where the first inequality holds for all $y$.
+
+List $\Lambda$ as $(\lambda_n)$ in order of nondecreasing modulus, and let $\nu_n$ count all its points of modulus at most $|\lambda_n|$. Set
+\[
+ \tau_n=\frac{4+2\nu_n}{\beta_n\min(1,|\lambda_n|^2)},\qquad
+ g_n(k)=\Phi(\tau_n z_{\lambda_n}(k)),\qquad P(k)=\prod_n g_n(k).
+\]
+Here $\beta_n=-\Im\lambda_n$. If $\beta_n\ge2Y$ and $|y|\le Y$, the real part of the argument of $\Phi$ is at least $2u^2+n+2$, so $|g_n-1|\le e^{-1-n-2u^2}$ by \eqref{Phi}. The product of these factors converges uniformly in the strip, has no zeros there and differs from one by $O(e^{-2u^2})$. There are only finitely many remaining factors. For each of them $\Re(\tau_n z_{\lambda_n})\ge2u^2-C_{n,Y}$ in the strip, which yields \eqref{gaussian}. Local uniform convergence now gives an entire function with precisely the indicated zeros, since each factor has just the simple zeros $\pm\lambda_n$.
+
+All factors are even. Conjugation takes the factor for $\lambda$ to the factor for $-\ol\lambda$ with the same $\tau$, so $P$ is real on $\R$. There it has no zeros and tends to one at infinity. This also covers $\Lambda=\varnothing$, when $P=1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main}}
+Let $S$ satisfy the two conditions of Theorem~\ref{main}. Take $P$ from Lemma~\ref{product} with $\Lambda=S$ and choose $\ell=0$ or $1$ according as we want an exceptional or a generic potential. Set
+\begin{equation}\label{Egauss}
+ E(k)=\exp(ce^{-k^2})P(k)\Phi(2k^2)^{-\ell}.
+\end{equation}
+We have $0<\Phi(2u^2)<1$ for $u\in\R\setminus\{0\}$, and $\sup_\R e^{u^2}|\log P(u)|<\infty$ by \eqref{gaussian}. Consequently $E$ satisfies condition~(1) of Proposition~\ref{realize} for all sufficiently large $c$. On every fixed horizontal strip $\Phi(2k^2)=1+O_Y(e^{-2u^2})$ as $|u|\to\infty$, by \eqref{Phi}. Hence $E=1+ce^{-k^2}+O_Y(e^{-2u^2})$, giving \eqref{asym} with the Gaussian choice of $p$.
+
+Thus Proposition~\ref{realize} gives $\Res(V)=S$ and the prescribed behaviour at zero. Since $|D_V(u)|^2=E(u)>1$ for $u\ne0$, the potentials are nonzero and distinct for different $c$. This proves Theorem~\ref{main}.
+\qed
+
+For a nonzero potential whose Jost function has no zeros we simply take $P=1$ and $\ell=1$. In this case
+\[
+ E(k)=\frac{\exp(ce^{-k^2})}{\Phi(2k^2)},\qquad c>0.
+\]
+There are no zeros of $E$, and its double pole at the origin cancels the factor $k^2$ in $w(k)w(-k)=4k^2E(k)$.
+
+\section{The decay scale for finite sets}\label{finiteproof}
+
+\subsection{A factor of controlled growth}
+For a finite set we can replace $\Phi$ by a factor obtained by cutting off a Laplace integral. This permits an arbitrarily small positive parameter $T$ in the growth estimate below.
+
+\begin{lemma}\label{cut}
+Fix $T>0$. There is an entire function $A$, real on $\R$, with just one simple zero at zero, such that for $|\Im z|\ge1$ it admits a logarithm satisfying, for every integer $n\ge1$,
+\begin{equation}\label{logA}
+ |\log A(z)|\le C_n|\Im z|^{-n}\exp(T\max(0,-\Re z)).
+\end{equation}
+Moreover $A(z)=ze^{-H(z)}$ with $|H(z)|\le C(1+|z|)\exp(T\max(0,-\Re z))$.
+\end{lemma}
+\begin{proof}
+Choose a real smooth function $\eta$ on $[0,\infty)$ equal to one near zero and supported in $[0,T)$. Set
+\[
+ H(z)=\int_0^\infty\frac{e^{-t}-\eta(t)e^{-zt}}{t}\dd t,\qquad
+ A(z)=ze^{-H(z)}.
+\]
+The cancellation at zero gives entireness of $H$, and the asserted bound follows by integrating $H'(z)=\int_0^T\eta(t)e^{-zt}\dd t$ along the segment from zero to $z$. In the right half-plane,
+\[
+ \log A(z)=-\int_0^\infty\frac{1-\eta(t)}{t}e^{-zt}\dd t.
+\]
+Indeed, replacing $\eta$ by one in $H$ gives $\Log z$ by differentiation and evaluation at $z=1$. Integrate by parts $n$ times for $\Re z>0$. All derivatives of positive order of $(1-\eta(t))/t$ are integrable, so the resulting bound extends to $\Re z=0$, $z\ne0$, by continuity. This proves \eqref{logA} in the closed right half-plane. For continuation to the left use
+\[
+ \frac{A'(z)}{A(z)}=\frac1z-H'(z)=-\frac1z\int_0^T\eta'(t)e^{-zt}\dd t .
+\]
+Repeated integration by parts gives a bound $C_n|\Im z|^{-n}e^{-T\Re z}$ for this derivative when $\Re z\le0$, $|\Im z|\ge1$. Integrate horizontally from $i\Im z$ to $z$ to obtain \eqref{logA}.
+\end{proof}
+
+\subsection{Proof of the existence assertion in Theorem~\ref{finite}}
+Fix $0<T<T'<2/a$, take $A$ from Lemma~\ref{cut} and let $\Lambda=S$. As before, choose $\ell=0$ or $1$ according to the desired behaviour at zero. Define
+\begin{equation}\label{cutP}
+ P_0(k)=
+ \frac{\displaystyle\prod_{\lambda\in\Lambda}
+ A(-i(k-\lambda))A(-i(-k-\lambda))}
+ {\big(A(-ik)A(ik)\big)^\ell}.
+\end{equation}
+This even function has the prescribed zeros $\Lambda\sqcup(-\Lambda)$ and a pole of order $2\ell$ at zero if $\ell=1$. Since $\Lambda=-\ol\Lambda$, $P_0$ is real on the real axis. For $|u|\ge R$ with $R$ sufficiently large, \eqref{logA} applied to the finitely many factors gives a logarithm $G$ of $P_0$ with
+\begin{equation}\label{cutG}
+ |G(u+iy)|\le C_n(1+|u|)^{-n}e^{T|y|},\qquad y\in\R.
+\end{equation}
+Indeed, for $\lambda=\alpha-i\beta$ the two arguments in the numerator have real parts $\beta\pm y$ and imaginary parts $\alpha\mp u$. Thus $P_0$ tends to one at both ends of $\R$, and is positive on $\R\setminus\{0\}$. Near zero its leading coefficient is positive.
+
+We need an entire function comparable to $(1+u^2)^{-1}$ on $\R$. Take an even nonnegative $\omega\in C_c^\infty(-b,b)$, $\omega\ne0$, where $4b<T$, and set
+\[
+ \theta(k)=\frac{\int_\R\omega(t)e^{ikt}\dd t}{\int_\R\omega(t)e^{-t}\dd t},\qquad
+ Q(k)=\frac{1-\theta(k)}{1+k^2}.
+\]
+The singularities at $\pm i$ are removable since $\theta(\pm i)=1$. On $\R$ we have $|\theta(u)|\le\theta(0)<1$, giving the desired comparison. Also $Q(iy)>0$ for every $y\in\R$, since $\theta(iy)$ is even and has strictly positive derivative in $y>0$, including at $y=1$.
+
+Set
+\begin{equation}\label{cutE}
+ E(k)=P_0(k)\exp(cQ(k)^4).
+\end{equation}
+By \eqref{cutG} and the behaviour near zero the negative part of $\log P_0(u)$ is bounded by a constant times $Q(u)^4$ on $\R\setminus\{0\}$. Hence $E$ satisfies condition~(1) of Proposition~\ref{realize} for large $c$. Finally $\theta$ decreases faster than any power of $|u|$ on fixed strips, by integration by parts. Expanding $\exp(G+cQ^4)$ there and using $(1+k^2)^4Q^4=(1-\theta)^4$ gives
+\[
+ (1+k^2)^4(E(k)-1)/c=1+O_Y(|u|^{-8})
+\]
+as $|u|\to\infty$. This proves \eqref{asym} for the rational choice of $p$.
+
+To estimate the potential obtained from Proposition~\ref{realize}, we claim that
+\begin{equation}\label{uniformE}
+ |E(u+iy)-1|\le C(1+|u|)^{-8}\exp(Ce^{T'|y|}),\qquad |y|\ge1 .
+\end{equation}
+For $|u|\ge R$ we have $|G+cQ^4|\le C(1+|u|)^{-8}e^{T|y|}$ by \eqref{cutG} and $|\theta(k)|\le Ce^{b|y|}$. Use $|e^z-1|\le|z|e^{|z|}$. For $|u|\le R$ substitute $A(z)=ze^{-H(z)}$ in \eqref{cutP}. The rational prefactor grows at most polynomially since $|k|\ge1$. The sum of the absolute values of the $H$ terms is at most $C(1+|y|)e^{T|y|}$ by Lemma~\ref{cut}, and $|Q|^4\le Ce^{4b|y|}$ by removability at $\pm i$. This proves \eqref{uniformE} since $T'>T$.
+
+For all sufficiently large $Y$ we have $|1/D|\le2$ on $\R+iY$. By \eqref{upper}, \eqref{lower} and \eqref{uniformE},
+\[
+ |r_-(u+iY)|\le C(1+|u|)^{-4},\qquad
+ |r_+(u+iY)|\le C(1+|u|)^{-4}\exp(Ce^{T'Y}).
+\]
+Here the polynomial factor $(1+Y)^4$ in the second estimate is absorbed by increasing $C$. By \eqref{shift}, for $t>0$,
+\begin{align*}
+ |M_-(t)|+|M_-'(t)|&\le C(1+Y)e^{-tY},\\
+ |M_+(t)|+|M_+'(t)|&\le C\exp(-tY+Ce^{T'Y}).
+\end{align*}
+Letting $Y\to\infty$ in the first estimate gives $M_-(t)=0$ for $t>0$. By \eqref{March}, \eqref{diag} and continuity, $V(x)=0$ for $x\le0$. In the second estimate take $Y=(\log t)/T'$ for large $t$. Then
+\[
+ |M_+(t)|+|M_+'(t)|\le C\exp\big(-t\log t/T'+Ct\big).
+\]
+For $t\ge2x$ and $x$ large the exponent decreases with derivative at most $-1$. Thus its exponential has both supremum and integral on $[2x,\infty)$ bounded by its value at $2x$. Since $2/T'>a$, Lemma~\ref{tail} gives the estimate \eqref{rate} for all sufficiently large $x$. It holds for all $x\in\R$ after increasing $C_a$ because $V$ is continuous and vanishes on $(-\infty,0]$. Finally $E>1$ on $\R\setminus\{0\}$ excludes $V=0$.
+\qed
+
+\subsection{The converse estimate}
+We give the growth argument in some detail because applying Gronwall's inequality with an exponentially weighted norm of $V$ would cost an extra exponential.
+
+\begin{lemma}\label{moment}
+If $|V(x)|\le C e^{-a x\log x}$ for all sufficiently large $x>0$, then
+\[
+ \log\left(1+\int_\R |V(t)|e^{vt}\dd t\right)\le C_a e^{v/a},\qquad v\ge0.
+\]
+If the bound holds at both ends with $|x|$ in place of $x$, then $\log(1+M(v))\le C_a e^{v/a}$.
+\end{lemma}
+\begin{proof}
+Let the bound hold for $x\ge x_1$. For the tail $t\ge x_1$ reserve the integrable factor $e^{-t}$ and use
+\[
+ \sup_{t>0}\big((v+1)t-at\log t\big)=a\exp((v+1)/a-1).
+\]
+The remaining integral over $(-\infty,x_1]$ is bounded by $e^{vx_1}\|V\|_{L^1(\R)}$. For the second assertion apply the same estimate to $\widetilde V$.
+\end{proof}
+
+\begin{proof}[Proof of the converse in Theorem~\ref{finite}]
+By Lemmas~\ref{bounds} and \ref{moment}, for every $\eta>0$ we have
+\begin{equation}\label{minor}
+ \log(1+|w(k)|)\le C_\eta e^{\eta|k|}.
+\end{equation}
+Indeed, use $a>2/\eta$ to bound $\log(1+M(2s))$ in \eqref{boundw}. Since $w$ has only finitely many zeros, $w=P e^g$ for a polynomial $P$ and an entire function $g$. Here $P$ includes the possible zero at zero. Outside a large disk $|P|$ is bounded below, so the upper bound \eqref{minor} holds for $\Re g$ as well. Borel--Carath\'eodory on the disks of radii $2r$ and $r$, followed by Cauchy's estimate on the disk of radius $r/2$, yields
+\[
+ |g'(k)|\le C_\eta e^{\eta|k|}\qquad\text{for every }\eta>0
+\]
+after decreasing the parameter in \eqref{minor}. On $\Im k\ge1$, Cauchy's estimate on disks of radius $1/2$ gives $D'=O(1/|k|)$ at infinity. Consequently
+\[
+ g'(k)=\frac1k+\frac{D'(k)}{D(k)}-\frac{P'(k)}{P(k)}
+ \longrightarrow0,\qquad |k|\to\infty,\quad \Im k\ge1 .
+\]
+The Phragm\'en--Lindel\"of principle for functions of zero exponential type in a half-plane bounds $g'$ below the line $\Im k=1$ by its supremum on that line. Hence $g'=0$ by Liouville's theorem.
+
+We conclude that $w$ is a polynomial. Since $D=1+O(1/k)$ on $\R$ and $w(-\ol k)=\ol{w(k)}$, we must have $w(k)=2ik+c$ with real $c$. By \eqref{unit} this gives $4|kB(k)|^2=c^2$ for real $k\ne0$. Lemma~\ref{bounds} implies $c=0$. Now $D=1$, $B=0$ and there are no eigenvalues, so \eqref{March} and \eqref{diag} give $V=0$. The argument starting at \eqref{minor} applies in particular whenever $w$ has finite order.
+\end{proof}
+
+\begin{corol}\label{sparse}
+Suppose $V\ne0$ satisfies \eqref{super} and $w$ has finite order. Then $\sum_{\lambda\in\Res(V)}|\lambda|^{-1}=\infty$.
+\end{corol}
+\begin{proof}
+Otherwise $\Pi(k)=\prod_{\lambda\in\Res(V)}(1-k/\lambda)$ converges and
+\[
+ \log|\Pi(k)|\le\sum_\lambda\log(1+|k|/|\lambda|)=o(|k|)
+\]
+by dominated convergence after division by $|k|$. Hadamard factorization gives $w=k^m e^P\Pi$ with $P$ a polynomial. Since $D\to1$ uniformly in $\clp$ at infinity, $\max(0,-\Re P(k))=o(|k|)$ there. Thus $P$ is constant or $P(k)=-ick+d$ with $c>0$, as is seen by considering the leading term on rays in $\Cp$. For $y>0$ each factor of $\Pi(iy)$ has modulus at least $\max(1,y/|\lambda|)$ since $\lambda\in\Cmi$. By the proof of Theorem~\ref{finite} there are infinitely many such $\lambda$. Hence $|\Pi(iy)|$ grows faster than every power of $y$, contradicting $w(iy)\sim-2y$ in either case.
+\end{proof}
+In particular every realization of $\{-in^2:n\ge1\}$ has a Jost function of infinite order. We next consider examples of exponential type.
+
+\section{Compact support and the Jost function}\label{last}
+
+\subsection{A criterion in terms of the reflection numerator}
+The following criterion is a consequence of classical scattering theory, see \cite{Hitrik, Marchenko}. We provide its proof for completeness.
+
+\begin{thm}\label{support}
+A real superexponentially decreasing potential $V$ without eigenvalues has compact support if and only if $kB_V(k)$ is an entire function of exponential type.
+\end{thm}
+\begin{proof}
+If $V$ is supported in $[-R,R]$, then \eqref{boundb} and reflection give
+\begin{equation}\label{type}
+ |kB(k)|\le C e^{2R|\Im k|}.
+\end{equation}
+Estimate \eqref{type} also follows from \cite[(2.19)--(2.20)]{Hitrik}, where $ikB(k)$ is denoted by $\widehat Y(k)$. Also $w$ has exponential type by \eqref{boundw}. Conversely, suppose $kB(k)$ has exponential type. It is bounded on the real axis by Lemma~\ref{bounds}. Choose $A>0$ larger than its type. Applying the Phragm\'en--Lindel\"of principle to $e^{iAk}kB(k)$ in each of the two upper quadrants gives
+\[
+ |kB(k)|\le C e^{A\Im k},\qquad \Im k\ge0.
+\]
+Indeed the function is bounded on the bounding rays and has order at most one.
+
+We need a contour shift as in \eqref{shift}, but $r_+$ need only be $o(1/k)$ on $\R$. We therefore consider
+\[
+ G(t)=\frac1{2\pi}\int_\R\frac{r_+(k)}{(k+i)^2}e^{ikt}\dd k.
+\]
+The singularity of $r_+$ at zero is removable by \eqref{unit}. On each strip $0\le\Im k\le Y$ we have $r_+=O_Y(1/|k|)$ at infinity. Since $D$ has no zeros in $\Cp$, for $Y$ large enough that $|D|\ge1/2$ on $\Im k\ge Y$ we obtain
+\[
+ G(t)=\frac1{2\pi}\int_{\R+iY}\frac{r_+(k)}{(k+i)^2}e^{ikt}\dd k,\qquad
+ |G(t)|\le C e^{-Y(t-A)}\int_\R\frac{du}{Y(u^2+(Y+1)^2)}.
+\]
+It follows that $G=0$ on $(A,\infty)$. In distributions $(-i\partial_t+i)^2G=M_+$. Hence $M_+=0$ almost everywhere on this interval. As in the proof of \cite[Proposition~3.3]{HitrikStability}, equation \eqref{March} gives $K(x,y)=0$ for almost every $y>x>A/2$. By continuity $K(x,x)=0$ for $x>A/2$, so \eqref{diag} gives $V=0$ almost everywhere there. Apply the same argument to $\widetilde V$ using $B_{\widetilde V}(k)=-B_V(-k)$.
+\end{proof}
+
+\subsection{Changing the phase}
+Theorem~\ref{twist} is a consequence of the following more precise result.
+
+\begin{proposition}\label{phaseprop}
+Let $V_0\in C_c^\infty(\R)$ be real and nonzero, and suppose that $\mathcal H_{V_0}$ has no eigenvalues. Let $\phi$ be an odd entire function, real on $\R$, such that $\Im\phi$ is bounded in every strip $|\Im k|\le Y$. There exists a real continuous superexponentially decreasing potential $V$ without eigenvalues such that
+\begin{equation}\label{phase}
+ w_V=w_{V_0},\qquad B_V=e^{i\phi}B_{V_0}.
+\end{equation}
+It has compact support if and only if $\phi(k)=\alpha k$, $\alpha\in\R$. In this case $V(x)=V_0(x+\alpha/2)$. If $\phi(k)=a\sin(bk)$, $a,b\in\R\setminus\{0\}$, then
+\begin{equation}\label{sharp}
+ \liminf_{x\to+\infty}\frac{\log(1/|V(x)|)}{x\log x}
+ =\liminf_{x\to-\infty}\frac{\log(1/|V(x)|)}{|x|\log|x|}
+ =\frac2{|b|},
+\end{equation}
+where $\log(1/0)=+\infty$.
+\end{proposition}
+
+Write $D_0=D_{V_0}$, $B_0=B_{V_0}$ and choose $R>0$ with $\supp V_0\subset[-R,R]$. Note that $B_0\not\equiv0$. Otherwise \eqref{March} and \eqref{diag} give $V_0=0$.
+
+\begin{lemma}\label{smooth}
+For every integer $n\ge0$,
+\[
+ |kB_0(k)|\le C_n(1+|k|)^{-n}e^{(2R+1)|\Im k|},\qquad k\in\Cm .
+\]
+\end{lemma}
+\begin{proof}
+We first prove rapid decay on $\R$. Put $\eta_0=1$ and
+\[
+ \eta_j(x)=\eta_{j-1}'(x)-\int_{-\infty}^x V_0(t)\eta_{j-1}(t)\dd t,\qquad j\ge1 .
+\]
+Each $\eta_j$ is smooth and constant outside $[-R,R]$ on either side, with $\eta_j=0$ on the left for $j\ge1$. Since $m''-2ikm'=V_0m$, the remainder $\rho=m-\sum_{j=0}^n(2ik)^{-j}\eta_j$ satisfies
+\[
+ \rho(x)=\int_{-R}^xG_k(x-t)
+ \left(V_0\rho-(2ik)^{-n}(\eta_n''-V_0\eta_n)\right)(t)\dd t,\qquad |x|\le R .
+\]
+For real $|k|\ge1$, $|G_k|\le1/|k|$, so $\|\rho\|_{L^\infty[-R,R]}=O(|k|^{-n-1})$ by iteration. Substitution in \eqref{int} gives the required decay since each $V_0\eta_j$ is smooth and compactly supported. Now apply the quadrant argument of Theorem~\ref{support} to $k^{n+1}B_0(k)$ using \eqref{type} on the imaginary axis and exponential multipliers $e^{\pm i(2R+1)k}$ in the respective half-planes.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{phaseprop}, except for \eqref{sharp}]
+Set $D=D_0$ and $B=e^{i\phi}B_0$. Since $\phi$ is real on $\R$ and odd, $e^{i\phi(k)}e^{i\phi(-k)}=1$ and $e^{i\phi(0)}=1$. Thus \eqref{unit}, \eqref{sym} and the condition at zero in Lemma~\ref{inv} are preserved. Lemma~\ref{smooth} and the strip bound on $\Im\phi$ give the remaining decay assumption. Lemma~\ref{inv} proves \eqref{phase}.
+
+If $V$ has compact support, then $kB_0$ and $kB$ are nonzero entire functions of exponential type with exactly the same zeros, including multiplicities. By Hadamard factorization their quotient is the exponential of an affine polynomial. Thus $\phi$ is affine and hence $\phi(k)=\alpha k$ with $\alpha\in\R$. Conversely the translate $V_0(x+\alpha/2)$ has the indicated coefficients by \eqref{decomp}, so uniqueness gives the assertion.
+\end{proof}
+
+In particular the change of phase preserves the determinant of the scattering matrix. Indeed, with transmission coefficients on the diagonal we have $\det S(k)=D(-k)/D(k)$ by \eqref{unit}. For real $k\ne0$, $\operatorname{tr}(S'(k)S(k)^*)=(\det S)'(k)/\det S(k)$ by unitarity. Thus both the trace and the resonance sum in the Breit--Wigner formula for $V_0$ remain unchanged, see \cite[(2)]{Backus}.
+
+\subsection{The sharp rate at each end}
+\begin{proof}[Proof of \eqref{sharp}]
+Replacing $(a,b)$ by $(-a,-b)$ if necessary, take $b>0$. For $k=u+iY$, $Y>0$, we have $|e^{\pm ia\sin(bk)}|\le\exp(|a|\sinh(bY))$. By Lemma~\ref{smooth} and the uniform lower bound on $|D_0|$ for large $Y$, formula \eqref{shift} gives
+\[
+ |M_\pm(t)|+|M_\pm'(t)|\le C\exp\big(-tY+(2R+1)Y+|a|\sinh(bY)\big).
+\]
+Take $Y=b^{-1}\log t$ for $t$ large. As in the proof of Theorem~\ref{finite}, Lemma~\ref{tail} yields
+\[
+ |V(x)|\le C\exp\left(-\frac2b|x|\log|x|+C|x|\right),\qquad |x|\ge2 .
+\]
+This gives the lower bound for both lower limits.
+
+Suppose that $|V(x)|\le C e^{-cx\log x}$ for all sufficiently large positive $x$ and some $c>2/b$. By \eqref{boundb} and Lemma~\ref{moment},
+\[
+ \log |kB(k)|\le C e^{2y/c},\qquad k=u+iy,\quad y\ge1 .
+\]
+Put $f(k)=kB_0(k)$. By \eqref{phase},
+\[
+ \log|f(u+iy)|\le C e^{2y/c}+a\cos(bu)\sinh(by).
+\]
+Choose a bounded open interval $I$ on which $a\cos(bu)<-|a|/2$, and choose $\xi\in I$ with $f(\xi)\ne0$. For $u\in I$ and all sufficiently large $y$ the last upper bound is at most $-|a|e^{by}/8$ since $2/c<b$.
+
+On the circle $\xi+r e^{it}$ consider the arc $|t-\pi/2|<h/r$, where $h>0$ is fixed and $[\xi-h,\xi+h]\subset I$. There $\Re k\in I$ and $\Im k\ge r/2$ for large $r$. On the rest of the circle use \eqref{type}. The submean inequality gives
+\[
+ \log|f(\xi)|\le C+2Rr-\frac{h|a|}{8\pi r}e^{br/2}
+\]
+for all large $r$, a contradiction. This proves the upper bound for the lower limit at $+\infty$. Since $B_{\widetilde V}=e^{-ia\sin(bk)}B_{\widetilde V_0}$, the argument at $-\infty$ follows by changing $a$ to $-a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{twist}]
+Apply Proposition~\ref{phaseprop} with $\phi(k)=\sin k$. This function is odd, entire and real on $\R$, and $|\Im\phi(u+iy)|\le\sinh|y|$. The resulting potential $V$ satisfies $w_V=w_{V_0}$. Its support is not compact because $\phi$ is not linear.
+\end{proof}
+
+\section{Potentials with eigenvalues}\label{app}
+
+\subsection{The parity condition}
+We now drop the assumption that $\mathcal H_V$ has no eigenvalues. As before, $\Res(V)$ is the multiset of zeros of $w$ in $\Cmi$. The zeros of $w$ in $\Cp$ are the points $i\kappa_j$ corresponding to the eigenvalues $-\kappa_j^2$ of $\mathcal H_V$, see Section~\ref{direct}. They are simple by \eqref{norm} below.
+Suppose we are given $\kappa_1>\ldots>\kappa_J>0$ and a multiset $S$ in $\Cmi$. Here $J\ge1$. Let $m_S$ be the multiplicity function of $S$. For $S$ satisfying the two conditions of Theorem~\ref{main} and $y>0$ set
+\[
+ n_S(y)=\#\{l:\kappa_l<y\}+\sum_{0<\beta<y}m_S(-i\beta).
+\]
+Thus we count the points $i\kappa_l$ together with the points of $S$ on the negative imaginary axis. If $-i\kappa_j\in S$, the multiplicities at $\pm i\kappa_j$ are added. Given $\epsilon=\pm1$, consider the following condition.
+\begin{equation}\label{P}
+\begin{gathered}
+\text{For every }1\le j<J\text{ there exists }y\in(\kappa_{j+1},\kappa_j)\\
+\text{such that }-iy\notin S\quad\text{and}\quad\epsilon(-1)^{n_S(y)}=1.
+\end{gathered}
+\end{equation}
+
+\begin{thm}\label{eigen}
+Let $S\subset\Cmi$ be a multiset and let $\epsilon=\pm1$. There exists a real superexponentially decreasing potential $V$ such that the eigenvalues of $\mathcal H_V$ are precisely $-\kappa_1^2,\ldots,-\kappa_J^2$ and
+\[
+ \Res(V)=S,\qquad
+ \begin{cases} w(0)=0 &\text{if }\epsilon=1,\\
+                w(0)\ne0 &\text{if }\epsilon=-1
+ \end{cases}
+\]
+if and only if $S$ satisfies the two conditions of Theorem~\ref{main} and \eqref{P} holds. For each admissible choice of the data there are uncountably many such potentials which are continuous and nonzero.
+\end{thm}
+
+For $J=1$ either choice of $\epsilon$ is possible since there are no gaps in \eqref{P}. If $\kappa_{j+1}<\beta<\kappa_j$ and $m_S(-i\beta)$ is odd, both parities occur in this gap. In every other gap the parity is constant away from the points being counted. The same choice of $\epsilon$ must work in all these gaps.
+
+\begin{corol}\label{three}
+If $J\ge3$, then for each $1\le j\le J-2$ the open segment $-i(\kappa_{j+2},\kappa_j)$ contains a resonance of odd multiplicity. For any two prescribed eigenvalues there exists a potential with no resonances. Every such potential is generic.
+\end{corol}
+\begin{proof}
+If all the multiplicities on the segment were even, the two adjacent gaps would have opposite parities. Indeed, the jump at $\kappa_{j+1}$ would be $1+m_S(-i\kappa_{j+1})$, an odd number. For $J=2$ and $S=\varnothing$ we have $n_S=1$ throughout the only gap.
+\end{proof}
+
+\subsection{Signs at the eigenvalues}
+Write $d(y)=D(iy)$, $y>0$. At an eigenvalue $-\kappa^2$ we have
+\begin{equation}\label{norm}
+ d'(\kappa)=B(i\kappa)\int_\R f_+(x,i\kappa)^2\dd x.
+\end{equation}
+Indeed, put $\gamma=B(i\kappa)$. By \eqref{decomp}, $f_-=\gamma f_+$ at $i\kappa$, and $\gamma$ is real and nonzero. Denote differentiation in $k$ at this point by a dot. Integrating the Lagrange identity for $f_\pm(\cdot,k)$ and $f_\pm(\cdot,i\kappa)$ from the respective ends to $0$, dividing by $k-i\kappa$ and letting $k\to i\kappa$, we obtain
+\[
+ W(\dot f_-,f_-)(0)=2i\kappa\int_{-\infty}^0 f_-^2\dd x,\qquad
+ W(\dot f_+,f_+)(0)=-2i\kappa\int_0^\infty f_+^2\dd x .
+\]
+The bounds following \eqref{int} and their reflected versions give an integrable majorant for the products when $|k-i\kappa|<\kappa/2$. Therefore
+\[
+ 2i\kappa d'(\kappa)=\dot w(i\kappa)
+ =\gamma^{-1}W(\dot f_-,f_-)(0)-\gamma W(\dot f_+,f_+)(0),
+\]
+which proves \eqref{norm}. In particular the zeros are simple. Since $d(+\infty)=1$, we have
+\begin{equation}\label{sign}
+ \sgn B(i\kappa_j)=\sgn d'(\kappa_j)=(-1)^{j-1}.
+\end{equation}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{eigen}]
+The two conditions of Theorem~\ref{main} follow from \eqref{sym} and Lemma~\ref{bounds}. Put $E(k)=D(k)D(-k)$. For small positive $y$,
+\[
+ E(iy)\sim
+ \begin{cases}
+ D(0)^2,&w(0)=0,\\
+ -w(0)^2/(4y^2),&w(0)\ne0.
+ \end{cases}
+\]
+The zeros of $y\mapsto E(iy)$ on $(0,\infty)$ are precisely the points counted by $n_S$. Hence
+\begin{equation}\label{parity}
+ \sgn E(iy)=\epsilon(-1)^{n_S(y)}\qquad(y>0,\ E(iy)\ne0).
+\end{equation}
+By \eqref{sign} the real function $B(iy)$ vanishes somewhere in each gap. At this point $E(iy)=1$ by \eqref{unit}. This proves \eqref{P}.
+\end{proof}
+
+\subsection{The discrete part of the scattering data}
+We record the modifications of Section~\ref{inverse} needed in the proof of sufficiency.
+For a potential satisfying \eqref{super} its norming constants are
+\begin{equation}\label{N}
+ N_j^\pm=-i\Res_{k=i\kappa_j}r_\pm(k),\qquad
+ N_j^+=\frac{B(i\kappa_j)}{d'(\kappa_j)},\qquad
+ N_j^-=\frac{1}{B(i\kappa_j)d'(\kappa_j)} .
+\end{equation}
+Indeed, the right constant is $\|f_+(\cdot,i\kappa_j)\|_2^{-2}$ by \cite[(2.31)--(2.33)]{Bo}. Apply \eqref{norm} and then reflect, using $B(i\kappa_j)B(-i\kappa_j)=-1$.
+
+In place of \eqref{M} we now use
+\begin{equation}\label{discrete}
+ F_\pm(t)=\frac1{2\pi}\int_\R r_\pm(k)e^{ikt}\dd k,\qquad
+ M_\pm(t)=F_\pm(t)+\sum_{j=1}^J N_j^\pm e^{-\kappa_j t}.
+\end{equation}
+With these kernels \eqref{March} and \eqref{diag} hold by \cite[Theorem~3.1]{Bo}. Lemma~\ref{tail} remains valid with \eqref{discrete} in place of \eqref{M} provided $N_j^\pm>0$. Indeed, the additional terms in the quadratic form of $I+H_x$ for real $g$ are
+\[
+ \sum_{j=1}^J N_j^\pm e^{-2\kappa_jx}
+ \left(\int_0^\infty g(s)e^{-\kappa_js}\dd s\right)^2\ge0.
+\]
+The rest of the proof uses only the estimates on $M_\pm$ and their derivatives.
+
+\begin{lemma}\label{invbound}
+Suppose the assumptions of Lemma~\ref{inv} hold except that $D$ has precisely the simple zeros $i\kappa_j$ in $\Cp$. If $\sgn B(i\kappa_j)=(-1)^{j-1}$ for $1\le j\le J$, then $D=D_V$ and $B=B_V$ for a unique real continuous superexponentially decreasing potential $V$ with eigenvalues $-\kappa_1^2,\ldots,-\kappa_J^2$ and no others. Formula~\eqref{shift} holds for the kernels \eqref{discrete} whenever $Y>\kappa_1$.
+\end{lemma}
+\begin{proof}
+Define $r_\pm$ by \eqref{reflection}, set $d(y)=D(iy)$ and define $N_j^\pm$ by \eqref{N}. These identities are consistent because $B(i\kappa_j)B(-i\kappa_j)=-1$ by \eqref{unit}. Since $d(+\infty)=1$, the signs of $d'(\kappa_j)$ alternate starting with a positive sign. Thus $N_j^\pm>0$. When we shift the contour for $F_\pm$ to $\R+iY$, $Y>\kappa_1$, the residues of $r_\pm$ are $iN_j^\pm$. Hence
+\[
+ F_\pm(t)=\frac1{2\pi}\int_{\R+iY}r_\pm(k)e^{ikt}\dd k
+ -\sum_{j=1}^J N_j^\pm e^{-\kappa_j t}.
+\]
+This gives \eqref{shift} and \eqref{decay} for $M_\pm$ when $Y>\kappa_1$. In particular, $F_\pm$ and their first derivatives decay exponentially at $+\infty$.
+
+The verification of Conditions~$\mathrm A_+$ and B in \cite[Theorem~5.3]{Bo} is now the same as in Lemma~\ref{inv}, with $F_\pm$ in the Fourier integrability conditions. For the additional requirement B2 take $C_j=1/(D'(i\kappa_j)N_j^+)\ne0$, so that $\Res_{i\kappa_j}D^{-1}=C_jN_j^+$. The resulting potential has the prescribed eigenvalues and right norming constants. Its coefficient $D_V$ has the same simple zeros as $D$ in $\Cp$ by \cite[Section~2]{Bo}. Thus these zeros cancel in $D_V/D$ and the reflection argument of Lemma~\ref{inv} gives $D_V=D$.
+By \cite[(2.36)]{Bo} the left reflection coefficient is $r_-$. The same formula and \eqref{N} give the left norming constants
+\[
+  \frac{|\Res_{k=i\kappa_j}D^{-1}|^2}{N_j^+}
+  =\frac{1}{d'(\kappa_j)^2 N_j^+}=N_j^- .
+\]
+Applying the extension of Lemma~\ref{tail} to both kernels \eqref{discrete} gives \eqref{super} and continuity, so that $V\in L^2(\R)$. Analytic continuation and uniqueness follow as in Lemma~\ref{inv}.
+\end{proof}
+
+\subsection{Factoring the data in the presence of eigenvalues}
+\begin{proposition}\label{realizebound}
+Suppose $E$ satisfies the assumptions of Proposition~\ref{realize}. Assume in addition that $E(i\kappa_j)=0$ for every $j$ and that in each gap $(\kappa_{j+1},\kappa_j)$ there is a $y$ with $E(iy)>1$.
+Then $E(k)=D_V(k)D_V(-k)$ for a real continuous superexponentially decreasing potential $V$ whose eigenvalues are precisely $-\kappa_j^2$. The multiset $\Res(V)$ is obtained from the zeros of $E$ in $\Cmi$ by deleting one copy of each $-i\kappa_j$. We have $w_V(0)=0$ precisely when $\ell=0$.
+\end{proposition}
+\begin{proof}
+Denote the factors constructed in \eqref{upper}, \eqref{lower} by $D_*$ and $B_*$. Put
+\[
+ \Bl(k)=\prod_{j=1}^J\frac{k-i\kappa_j}{k+i\kappa_j},\qquad D(k)=\Bl(k)D_*(k).
+\]
+Since $D_*(-i\kappa_j)=0$, the poles of $\Bl$ cancel. Thus $D$ has the required zeros in both half-planes and $D(k)D(-k)=E(k)$. By \eqref{upper}, for $y>0$ we have
+\[
+ \sgn B_*(iy)=\sgn(E(iy)-1),
+\]
+since $\chi(iy)$ is real and $p(iy),\mu(iy)>0$. Thus $B_*(i\kappa_j)<0$ for every $j$. To obtain the alternating signs in \eqref{sign} choose $b_j\in(\kappa_{j+1},\kappa_j)$ with $E(ib_j)=1$, $1\le j<J$. Such a choice is possible by the gap assumption. Set
+\begin{equation}\label{move}
+ B(k)=-\Pi(k)B_*(k),\qquad
+ \Pi(k)=\prod_{1\le l<J}\frac{k+ib_l}{k-ib_l}.
+\end{equation}
+Each factor moves one zero from $ib_l$ to $-ib_l$. It preserves the symmetry and the product $B(k)B(-k)$. Exactly $j-1$ factors are negative at $i\kappa_j$. Hence $B$ has the required signs.
+Moreover $-\Pi(0)=\Bl(0)=(-1)^J$, so $k(B+D)\to0$ at zero, even when both terms have a pole. The additional rational factors tend to one at infinity, apart from the overall sign in \eqref{move}. Thus the normalization of $D$ and the strip estimates on $B$ are preserved. Lemma~\ref{invbound} proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{eigen}]
+Put
+\begin{equation}\label{Lambda}
+ \Lambda=S\sqcup\{-i\kappa_1,\ldots,-i\kappa_J\},\qquad
+ \ell=(1-\epsilon)/2.
+\end{equation}
+Apply Lemma~\ref{product} to $\Lambda$ and use \eqref{Egauss} with this product and the indicated $\ell$. As in the proof of Theorem~\ref{main}, the assumptions of Proposition~\ref{realize} hold for all sufficiently large $c$. The factor $P$ supplies the zeros $\pm i\kappa_j$, including any extra multiplicity contributed by $S$.
+Counting the zeros of $E(iy)$ from the origin gives \eqref{parity}. Choose one $y_j$ in each gap according to \eqref{P}. Then $E(iy_j)>0$, and $E(iy_j)$ tends to infinity with $c$. Thus all these values exceed one for large $c$. Proposition~\ref{realizebound} now gives the prescribed data, including the required behaviour of $w$ at zero. Since $|D_V(u)|^2=E(u)>1$ for $u\ne0$, the potentials are nonzero and distinct for different $c$.
+\end{proof}
+
+\subsection{Finite sets and compact support}
+
+\begin{thm}\label{finitebound}
+For finite $S$ and admissible data in Theorem~\ref{eigen}, the realizing potential can be chosen to vanish on $(-\infty,0)$ and to satisfy \eqref{rate} for any prescribed $a>0$. The converse in Theorem~\ref{finite} and Corollary~\ref{sparse} also hold for potentials with eigenvalues.
+\end{thm}
+\begin{proof}
+Take $\Lambda,\ell$ from \eqref{Lambda} in \eqref{cutP} and define $E$ by \eqref{cutE}. All estimates in Section~\ref{finiteproof} apply to this finite product. As in \eqref{parity}, the sign of $P_0(iy)$ away from the zeros is $\epsilon(-1)^{n_S(y)}$ for $y>0$. At the points $y_j$ chosen according to \eqref{P} we have $Q(iy_j)>0$ and $P_0(iy_j)>0$. Hence $E(iy_j)>1$ for large $c$. Apply Proposition~\ref{realizebound}. The factors $\Bl(k)^{\pm1}$ and $\Pi(\pm k)$ are uniformly bounded on $\R+iY$ for all sufficiently large $Y$. Thus \eqref{uniformE} gives the same bounds on $r_\pm$ as before. Lemma~\ref{invbound} gives \eqref{shift} for the full kernels. The proof that $V$ vanishes on the negative half-line and satisfies \eqref{rate} goes through unchanged.
+
+The proof of the converse uses no restriction on the zeros in $\Cp$. At its last step the identity $D=1$ itself excludes eigenvalues. For Corollary~\ref{sparse} the Hadamard factorization of $w$ contains the additional factors $1-k/(i\kappa_j)$. Take $y>2\kappa_1$ in the estimate of the canonical product. At $k=iy$ each of these finitely many factors equals $1-y/\kappa_j$ and has modulus at least one.
+\end{proof}
+
+\begin{thm}\label{supportbound}
+Proposition~\ref{phaseprop} and Theorems~\ref{twist} and~\ref{support} remain valid when eigenvalues are allowed. The potential in \eqref{phase} has the same eigenvalues as $V_0$.
+\end{thm}
+\begin{proof}
+For Proposition~\ref{phaseprop} note that $e^{i\phi(iy)}>0$ for every real $y$. Thus the signs in \eqref{sign} are unchanged, and Lemma~\ref{invbound} applies to $D_0$ and $e^{i\phi}B_0$. If $B_0$ vanished identically, \eqref{unit} would exclude eigenvalues, and \eqref{March} would give $V_0=0$. Consequently the Hadamard argument still applies. In the proof of \eqref{sharp} use \eqref{shift} with $Y>\kappa_1$ for the kernels \eqref{discrete}. Theorem~\ref{twist} follows as before.
+
+For Theorem~\ref{support} replace the auxiliary function $G$ of Section~\ref{last} by
+\[
+ G(t)=\frac1{2\pi}\int_\R\frac{r_+(k)}{(k+i)^2}e^{ikt}\dd k
+      -\sum_j\frac{N_j^+}{(1+\kappa_j)^2}e^{-\kappa_jt}.
+\]
+Indeed, the residue of $r_+(k)/(k+i)^2$ at $i\kappa_j$ is $-iN_j^+/(1+\kappa_j)^2$. Thus the extra terms cancel the residue contributions when the contour is moved above $i\kappa_1$. As before, $G=0$ on $(A,\infty)$ and $(-i\partial_t+i)^2G=M_+$, now with the discrete terms in \eqref{discrete}. The rest of the proof is unchanged.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Backus}
+A.~Backus, \emph{The Breit--Wigner series for noncompactly supported potentials on the line}, preprint, \href{https://arxiv.org/abs/2005.13765}{arXiv:2005.13765} (2020).
+\bibitem{BelovGubkin}
+Yu.~Belov and P.~Gubkin, \emph{Resonances sets of Schr\"odinger operators}, J. Spectr. Theory (2026), published online first, \href{https://doi.org/10.4171/JST/636}{doi:10.4171/JST/636}.
+\bibitem{BelovGubkinLean}
+Yu.~Belov and P.~Gubkin, \emph{Resonance sets and the logarithmic strip for Schr\"odinger operators on the half-line}, manuscript and Lean~4 formalization, 2026, \url{https://github.com/gubkinpavel/half-line-resonances}.
+\bibitem{Bo}
+N.~Bondarenko, \emph{Inverse scattering on the line for the matrix Sturm--Liouville equation}, J. Differential Equations \textbf{262} (2017), \href{https://doi.org/10.1016/j.jde.2016.10.040}{2073--2105}. Numbering in the citations follows \href{https://arxiv.org/abs/1512.06210}{arXiv:1512.06210}.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/6.2}{Section~6.2, Definitions and interrelations}.
+\bibitem{Froese}
+R.~Froese, \emph{Asymptotic distribution of resonances in one dimension}, J. Differential Equations \textbf{137} (1997), \href{https://doi.org/10.1006/jdeq.1996.3248}{251--272}.
+\bibitem{Thesis}
+P.~V.~Gubkin, \emph{On the spectral theory of Dirac operators with square summable potentials} (in Russian), Ph.D. thesis, St.~Petersburg Department of the Steklov Mathematical Institute, \href{https://www.pdmi.ras.ru/pdmi/node/1355}{2025}.
+\bibitem{Hitrik}
+M.~Hitrik, \emph{Bounds on scattering poles in one dimension}, Comm. Math. Phys. \textbf{208} (1999), \href{https://doi.org/10.1007/s002200050763}{381--411}.
+\bibitem{HitrikStability}
+M.~Hitrik, \emph{Stability of an inverse problem in potential scattering on the real line}, Comm. Partial Differential Equations \textbf{25} (2000), \href{https://doi.org/10.1080/03605300008821537}{925--955}.
+\bibitem{Kor}
+E.~Korotyaev, \emph{Inverse resonance scattering on the real line}, Inverse Problems \textbf{21} (2005), \href{https://doi.org/10.1088/0266-5611/21/1/020}{325--341}.
+\bibitem{Marchenko}
+V.~A.~Marchenko, \emph{Sturm--Liouville Operators and Applications}, revised ed., AMS Chelsea Publishing, Providence, RI, \href{https://doi.org/10.1090/chel/373}{2011}.
+\end{thebibliography}
+\end{document}
